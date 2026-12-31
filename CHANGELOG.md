@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5160d62] - 2026-12-31 15:23:33 IST
+
+- **Progression**: `b12d25e` --> `025b9e0` --> `5160d62`
+- **Old Commit Hash**: `b12d25e`
+- **New Commit Hash**: `5160d62`
+- **Timestamp (IST)**: `2026-12-31 15:23:33 IST`
+- **Commit Message**: `allergen detection`
+
+### Progression Summary
+Added `AllergenDetectionScreen` in `Source-Code/lib/screens/allergen_detection_screen.dart` to detect listed allergens such as peanuts, milk, gluten, tree nuts, soy, and eggs.
+Included automatic expiry date extraction (`YYYY-MM-DD` / `DD/MM/YYYY`) with expired vs. within-date status checks.
+Displayed detected allergen chips, expiry status cards, and Read Alert Aloud / Stop controls powered by `VoiceReaderService`.
+Updated `Source-Code/lib/screens/home_screen.dart` and `Source-Code/lib/app.dart` to add and wire the Allergen & Expiry Check button.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__15-02-45.log` captures this session in VS Code on `sample-08`.
+It records the prompt requesting allergen detection for items such as peanuts, milk, gluten, and expiry dates.
+It ends with the user invoking the commit builder command with the commit message `allergen detection`.
+The committed changes in `5160d62` match the requested allergen and expiry detection screen and home screen wiring.
+
+---
+
 ## [b12d25e] - 2026-12-31 15:18:27 IST
 
 - **Progression**: `24fa33d` --> `a387132` --> `b12d25e`
