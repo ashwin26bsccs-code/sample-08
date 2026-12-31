@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7afb82b] - 2026-12-31 15:35:11 IST
+
+- **Progression**: `791c9a2` --> `bcf1a20` --> `7afb82b`
+- **Old Commit Hash**: `791c9a2`
+- **New Commit Hash**: `7afb82b`
+- **Timestamp (IST)**: `2026-12-31 15:35:11 IST`
+- **Commit Message**: `product information`
+
+### Progression Summary
+Added `ProductInfoScreen` in `Source-Code/lib/screens/product_info_screen.dart` to display product name, brand, category, price, unit/size, and barcode.
+Automatically announced full product details aloud via `VoiceReaderService` when the screen opens, with Read Details Aloud and Stop controls.
+Updated `Source-Code/lib/screens/barcode_scanner_screen.dart` to announce scanned product details immediately after lookup.
+Added a Full Details button on the barcode scanner result card to open `ProductInfoScreen`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__15-02-45.log` captures this session in VS Code on `sample-08`.
+It records the prompt asking to display and announce product names, brands, category, and available details after scanning.
+It ends with the user invoking the commit builder command with the commit message `product information`.
+The committed changes in `7afb82b` match the requested product information screen and scanner integration.
+
+---
+
 ## [791c9a2] - 2026-12-31 15:31:15 IST
 
 - **Progression**: `fd39e62` --> `17ed77a` --> `791c9a2`
