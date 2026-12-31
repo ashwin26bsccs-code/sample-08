@@ -97,13 +97,22 @@ class _ProductComparisonScreenState extends State<ProductComparisonScreen> {
     if (mounted) setState(() {});
   }
 
+  double _valueScore(ComparableProduct p) => (p.qualityScore / p.price) * 100;
+
   String _recommendation(ComparableProduct a, ComparableProduct b) {
-    final cheaper = a.price <= b.price ? a : b;
-    final higherQuality = a.qualityScore >= b.qualityScore ? a : b;
-    if (cheaper.name == higherQuality.name) {
-      return '${cheaper.name} (${cheaper.brand}) offers both the lower price and higher quality.';
+    final valueA = _valueScore(a);
+    final valueB = _valueScore(b);
+    final winner = valueA >= valueB ? a : b;
+    final loser = valueA >= valueB ? b : a;
+    final priceDiff = (loser.price - winner.price).abs().toStringAsFixed(0);
+
+    if (winner.price < loser.price) {
+      return '${winner.name} (${winner.brand}) offers better value: ₹$priceDiff cheaper with quality ${winner.qualityScore}/5.';
     }
-    return '${cheaper.name} is cheaper at ₹${cheaper.price.toStringAsFixed(0)}, while ${higherQuality.name} has higher quality (${higherQuality.qualityScore}/5).';
+    if (winner.price > loser.price) {
+      return '${winner.name} (${winner.brand}) offers better value for quality (${winner.qualityScore}/5 vs ${loser.qualityScore}/5) despite costing ₹$priceDiff more.';
+    }
+    return '${winner.name} (${winner.brand}) offers better value at the same price with quality ${winner.qualityScore}/5.';
   }
 
   void _readComparisonAloud() {
@@ -291,6 +300,14 @@ class _ProductComparisonScreenState extends State<ProductComparisonScreen> {
               highlightLeft: left.expiryDate.compareTo(right.expiryDate) > 0,
               highlightRight: right.expiryDate.compareTo(left.expiryDate) > 0,
             ),
+            _buildRow(
+              context,
+              label: 'Value Score (Quality per ₹)',
+              leftValue: _valueScore(left).toStringAsFixed(2),
+              rightValue: _valueScore(right).toStringAsFixed(2),
+              highlightLeft: _valueScore(left) >= _valueScore(right),
+              highlightRight: _valueScore(right) > _valueScore(left),
+            ),
             const SizedBox(height: 6),
             Card(
               color: colors.secondaryContainer,
@@ -319,7 +336,7 @@ class _ProductComparisonScreenState extends State<ProductComparisonScreen> {
                   child: FilledButton.icon(
                     onPressed: _readComparisonAloud,
                     icon: const Icon(Icons.volume_up),
-                    label: const Text('Read Comparison Aloud'),
+                    label: const Text('Announce Best Value'),
                   ),
                 ),
                 const SizedBox(width: 12),
