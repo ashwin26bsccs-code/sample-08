@@ -11,6 +11,7 @@ import 'screens/ingredients_reader_screen.dart';
 import 'screens/price_reader_screen.dart';
 import 'screens/product_comparison_screen.dart';
 import 'screens/text_scanner_screen.dart';
+import 'screens/voice_navigation_screen.dart';
 import 'screens/voice_reader_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -101,6 +102,19 @@ class _RainWaterAppState extends State<RainWaterApp> {
       themeMode: _themeMode,
       home: Scaffold(
         body: IndexedStack(index: _selectedIndex, children: destinations),
+        floatingActionButton: Builder(
+          builder: (context) => FloatingActionButton.extended(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const VoiceNavigationScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.mic),
+            label: const Text('Voice Nav'),
+          ),
+        ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _selectedIndex,
           onDestinationSelected: (index) => setState(() => _selectedIndex = index),
