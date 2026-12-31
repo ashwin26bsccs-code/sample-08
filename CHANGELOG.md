@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6822879] - 2026-12-31 13:14:21 IST
+
+- **Progression**: `7ed8e08` --> `86c5a8f` --> `6822879`
+- **Old Commit Hash**: `7ed8e08`
+- **New Commit Hash**: `6822879`
+- **Timestamp (IST)**: `2026-12-31 13:14:21 IST`
+- **Commit Message**: `voice reading`
+
+### Progression Summary
+Added `VoiceReaderService` in `Source-Code/lib/services/voice_reader_service.dart` to manage speech state, last spoken text, and speed (`0.5x`–`2.0x`).
+Added `VoiceReaderScreen` in `Source-Code/lib/screens/voice_reader_screen.dart` with Quick Read cards for Product Name, Label & Ingredients, and Shopping Information.
+Included a custom text input box, speech speed slider, Read Aloud button, and Stop control.
+Updated `Source-Code/lib/screens/home_screen.dart` and `Source-Code/lib/app.dart` to wire the Voice Assistance button to `VoiceReaderScreen`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-47-38.log` still ends at the earlier `homescreen` commit request.
+No new keylogger lines were written for the voice reading prompt or this commit in that log file.
+The committed changes in `6822879` implement the requested text-to-speech voice reading service, screen, and home screen wiring.
+
+---
+
 ## [7ed8e08] - 2026-12-31 13:10:42 IST
 
 - **Progression**: `8908128` --> `83d2661` --> `7ed8e08`
