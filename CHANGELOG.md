@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e89e36d] - 2026-12-31 15:39:22 IST
+
+- **Progression**: `7afb82b` --> `671d0bc` --> `e89e36d`
+- **Old Commit Hash**: `7afb82b`
+- **New Commit Hash**: `e89e36d`
+- **Timestamp (IST)**: `2026-12-31 15:39:22 IST`
+- **Commit Message**: `quantity reader`
+
+### Progression Summary
+Added `QuantityReaderScreen` in `Source-Code/lib/screens/quantity_reader_screen.dart` to detect product quantity, weight, and volume.
+Included a Detect & Announce Quantity action with sample grocery measurements and automatic voice announcements via `VoiceReaderService`.
+Added manual label text input with regex extraction for common units (`kg`, `g`, `mg`, `l`, `liter`, `ml`, `oz`, `lb`, `pcs`, `pieces`, `pack`, `count`).
+Updated `Source-Code/lib/screens/voice_navigation_screen.dart` to support the `"Read quantity"` voice command (`quantity`, `weight`, `volume`).
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__15-02-45.log` captures this session in VS Code on `sample-08`.
+It records the prompt asking to identify product quantity, weight, or volume and announce it to the user.
+It ends with the user invoking the commit builder command with the commit message `quantity reader`.
+The committed changes in `e89e36d` match the requested quantity reader screen and voice navigation update.
+
+---
+
 ## [7afb82b] - 2026-12-31 15:35:11 IST
 
 - **Progression**: `791c9a2` --> `bcf1a20` --> `7afb82b`
