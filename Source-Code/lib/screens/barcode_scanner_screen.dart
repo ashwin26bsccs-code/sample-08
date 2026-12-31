@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/voice_reader_service.dart';
+import 'product_info_screen.dart';
+
 class GroceryProduct {
   const GroceryProduct({
     required this.barcode,
@@ -97,6 +100,12 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
           ? 'No grocery product found for barcode "$code".'
           : null;
     });
+
+    if (match != null) {
+      VoiceReaderService.instance.speak(
+        '${match.name}, by ${match.brand}. Category: ${match.category}. Price: ${match.price}, ${match.unit}.',
+      );
+    }
   }
 
   void _simulateCameraScan() {
@@ -268,10 +277,30 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      OutlinedButton.icon(
-                        onPressed: _resetScanner,
-                        icon: const Icon(Icons.refresh),
-                        label: const Text('Scan Another'),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: FilledButton.icon(
+                              onPressed: () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) => ProductInfoScreen(
+                                      product: _identifiedProduct!,
+                                    ),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.info_outline),
+                              label: const Text('Full Details'),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          OutlinedButton.icon(
+                            onPressed: _resetScanner,
+                            icon: const Icon(Icons.refresh),
+                            label: const Text('Scan Another'),
+                          ),
+                        ],
                       ),
                     ],
                   ),
