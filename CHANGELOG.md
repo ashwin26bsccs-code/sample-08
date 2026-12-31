@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b12d25e] - 2026-12-31 15:18:27 IST
+
+- **Progression**: `24fa33d` --> `a387132` --> `b12d25e`
+- **Old Commit Hash**: `24fa33d`
+- **New Commit Hash**: `b12d25e`
+- **Timestamp (IST)**: `2026-12-31 15:18:27 IST`
+- **Commit Message**: `ingredients reader`
+
+### Progression Summary
+Added `IngredientsReaderScreen` in `Source-Code/lib/screens/ingredients_reader_screen.dart` with a camera-style ingredients viewfinder frame.
+Included a Scan & Read Ingredients action that reads sample grocery product ingredients lists and allergen warnings aloud via `VoiceReaderService`.
+Added an editable Complete Ingredients List field, allergen warning card, and Read Full List / Stop / Clear controls.
+Updated `Source-Code/lib/screens/home_screen.dart` and `Source-Code/lib/app.dart` to place Expiry Date and Ingredients side by side.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__15-02-45.log` captures this session in VS Code on `sample-08`.
+It records the prompt asking for an ingredients reader that reads the complete ingredients list aloud in a clear voice.
+It ends with the user invoking the commit builder command with the commit message `ingredients reader`.
+The committed changes in `b12d25e` match the requested feature and navigation updates.
+
+---
+
 ## [24fa33d] - 2026-12-31 15:14:06 IST
 
 - **Progression**: `87de5c8` --> `535eb2e` --> `24fa33d`
