@@ -1,9 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, this.onScanProduct});
+  const HomeScreen({
+    super.key,
+    this.onScanProduct,
+    this.onScanLabelText,
+  });
 
   final VoidCallback? onScanProduct;
+  final VoidCallback? onScanLabelText;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -91,7 +96,32 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
+            OutlinedButton.icon(
+              onPressed: () {
+                if (widget.onScanLabelText != null) {
+                  widget.onScanLabelText!();
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Opening text scanner...')),
+                  );
+                }
+              },
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(60),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              icon: const Icon(Icons.document_scanner_outlined, size: 28),
+              label: Text(
+                'Scan Label (OCR)',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
             FilledButton.tonalIcon(
               onPressed: _toggleVoiceAssistance,
               style: FilledButton.styleFrom(
