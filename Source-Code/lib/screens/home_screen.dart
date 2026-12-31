@@ -10,6 +10,7 @@ class HomeScreen extends StatefulWidget {
     this.onExpiryScanner,
     this.onIngredientsReader,
     this.onAllergenDetection,
+    this.onProductComparison,
   });
 
   final VoidCallback? onScanProduct;
@@ -19,6 +20,7 @@ class HomeScreen extends StatefulWidget {
   final VoidCallback? onExpiryScanner;
   final VoidCallback? onIngredientsReader;
   final VoidCallback? onAllergenDetection;
+  final VoidCallback? onProductComparison;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -215,26 +217,56 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
             const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: () {
-                if (widget.onAllergenDetection != null) {
-                  widget.onAllergenDetection!();
-                } else {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Opening allergen detection...'),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      if (widget.onAllergenDetection != null) {
+                        widget.onAllergenDetection!();
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Opening allergen detection...'),
+                          ),
+                        );
+                      }
+                    },
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(56),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
                     ),
-                  );
-                }
-              },
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(56),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
+                    icon: const Icon(Icons.health_and_safety_outlined),
+                    label: const Text('Allergens'),
+                  ),
                 ),
-              ),
-              icon: const Icon(Icons.health_and_safety_outlined),
-              label: const Text('Allergen & Expiry Check'),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      if (widget.onProductComparison != null) {
+                        widget.onProductComparison!();
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Opening product comparison...'),
+                          ),
+                        );
+                      }
+                    },
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(56),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                    icon: const Icon(Icons.compare_arrows),
+                    label: const Text('Compare'),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 16),
             FilledButton.tonalIcon(

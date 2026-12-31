@@ -9,6 +9,7 @@ import 'screens/expiry_scanner_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/ingredients_reader_screen.dart';
 import 'screens/price_reader_screen.dart';
+import 'screens/product_comparison_screen.dart';
 import 'screens/text_scanner_screen.dart';
 import 'screens/voice_reader_screen.dart';
 import 'theme/app_theme.dart';
@@ -75,6 +76,13 @@ class _RainWaterAppState extends State<RainWaterApp> {
             Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => const AllergenDetectionScreen(),
+              ),
+            );
+          },
+          onProductComparison: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const ProductComparisonScreen(),
               ),
             );
           },
