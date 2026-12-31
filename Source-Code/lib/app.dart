@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/allergen_detection_screen.dart';
 import 'screens/barcode_scanner_screen.dart';
 import 'screens/calculator_screen.dart';
 import 'screens/guide_screen.dart';
@@ -67,6 +68,13 @@ class _RainWaterAppState extends State<RainWaterApp> {
             Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => const IngredientsReaderScreen(),
+              ),
+            );
+          },
+          onAllergenDetection: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const AllergenDetectionScreen(),
               ),
             );
           },
