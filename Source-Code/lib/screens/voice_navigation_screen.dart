@@ -8,6 +8,7 @@ import 'ingredients_reader_screen.dart';
 import 'price_reader_screen.dart';
 import 'product_comparison_screen.dart';
 import 'quantity_reader_screen.dart';
+import 'shopping_assistant_screen.dart';
 import 'text_scanner_screen.dart';
 import 'voice_reader_screen.dart';
 
@@ -63,6 +64,10 @@ class _VoiceNavigationScreenState extends State<VoiceNavigationScreen> {
       'description': 'Open text-to-speech reader',
     },
     {
+      'command': 'Shopping assistant',
+      'description': 'Step-by-step guided scanning assistant',
+    },
+    {
       'command': 'Go home',
       'description': 'Return to the home screen',
     },
@@ -112,6 +117,8 @@ class _VoiceNavigationScreenState extends State<VoiceNavigationScreen> {
       _openScreen(const ProductComparisonScreen(), 'product comparison');
     } else if (cmd.contains('voice') || cmd.contains('read aloud')) {
       _openScreen(const VoiceReaderScreen(), 'voice reader');
+    } else if (cmd.contains('assistant') || cmd.contains('guide')) {
+      _openScreen(const ShoppingAssistantScreen(), 'shopping assistant');
     } else if (cmd.contains('home') || cmd.contains('back')) {
       _reader.speak('Returning to home screen.');
       Navigator.of(context).pop();
