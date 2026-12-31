@@ -7,6 +7,7 @@ import 'expiry_scanner_screen.dart';
 import 'ingredients_reader_screen.dart';
 import 'price_reader_screen.dart';
 import 'product_comparison_screen.dart';
+import 'quantity_reader_screen.dart';
 import 'text_scanner_screen.dart';
 import 'voice_reader_screen.dart';
 
@@ -36,6 +37,10 @@ class _VoiceNavigationScreenState extends State<VoiceNavigationScreen> {
     {
       'command': 'Read price',
       'description': 'Open the price reader',
+    },
+    {
+      'command': 'Read quantity',
+      'description': 'Open the quantity, weight & volume reader',
     },
     {
       'command': 'Check expiry',
@@ -93,6 +98,10 @@ class _VoiceNavigationScreenState extends State<VoiceNavigationScreen> {
       _openScreen(const TextScannerScreen(), 'text scanner');
     } else if (cmd.contains('price')) {
       _openScreen(const PriceReaderScreen(), 'price reader');
+    } else if (cmd.contains('quantity') ||
+        cmd.contains('weight') ||
+        cmd.contains('volume')) {
+      _openScreen(const QuantityReaderScreen(), 'quantity reader');
     } else if (cmd.contains('expiry') || cmd.contains('date')) {
       _openScreen(const ExpiryScannerScreen(), 'expiry date scanner');
     } else if (cmd.contains('ingredient')) {
