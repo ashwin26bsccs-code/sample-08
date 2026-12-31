@@ -5,6 +5,7 @@ import 'screens/calculator_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/price_reader_screen.dart';
 import 'screens/text_scanner_screen.dart';
 import 'screens/voice_reader_screen.dart';
 import 'theme/app_theme.dart';
@@ -43,6 +44,13 @@ class _RainWaterAppState extends State<RainWaterApp> {
             Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => const VoiceReaderScreen(),
+              ),
+            );
+          },
+          onPriceReader: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const PriceReaderScreen(),
               ),
             );
           },

@@ -6,11 +6,13 @@ class HomeScreen extends StatefulWidget {
     this.onScanProduct,
     this.onScanLabelText,
     this.onVoiceReading,
+    this.onPriceReader,
   });
 
   final VoidCallback? onScanProduct;
   final VoidCallback? onScanLabelText;
   final VoidCallback? onVoiceReading;
+  final VoidCallback? onPriceReader;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -103,29 +105,56 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            OutlinedButton.icon(
-              onPressed: () {
-                if (widget.onScanLabelText != null) {
-                  widget.onScanLabelText!();
-                } else {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Opening text scanner...')),
-                  );
-                }
-              },
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(60),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      if (widget.onScanLabelText != null) {
+                        widget.onScanLabelText!();
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Opening text scanner...'),
+                          ),
+                        );
+                      }
+                    },
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(60),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                    icon: const Icon(Icons.document_scanner_outlined),
+                    label: const Text('Label OCR'),
+                  ),
                 ),
-              ),
-              icon: const Icon(Icons.document_scanner_outlined, size: 28),
-              label: Text(
-                'Scan Label (OCR)',
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      if (widget.onPriceReader != null) {
+                        widget.onPriceReader!();
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Opening price reader...'),
+                          ),
+                        );
+                      }
+                    },
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(60),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                    icon: const Icon(Icons.price_check),
+                    label: const Text('Price Reader'),
+                  ),
                 ),
-              ),
+              ],
             ),
             const SizedBox(height: 16),
             FilledButton.tonalIcon(
