@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/scan_history_service.dart';
 import '../services/voice_reader_service.dart';
 import 'product_info_screen.dart';
 
@@ -102,6 +103,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
     });
 
     if (match != null) {
+      ScanHistoryService.instance.add(match);
       VoiceReaderService.instance.speak(
         '${match.name}, by ${match.brand}. Category: ${match.category}. Price: ${match.price}, ${match.unit}.',
       );
