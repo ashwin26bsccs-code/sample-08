@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [24fa33d] - 2026-12-31 15:14:06 IST
+
+- **Progression**: `87de5c8` --> `535eb2e` --> `24fa33d`
+- **Old Commit Hash**: `87de5c8`
+- **New Commit Hash**: `24fa33d`
+- **Timestamp (IST)**: `2026-12-31 15:14:06 IST`
+- **Commit Message**: `expiry date scanner`
+
+### Progression Summary
+Added `ExpiryScannerScreen` in `Source-Code/lib/screens/expiry_scanner_screen.dart` with a camera-style expiry date viewfinder frame.
+Included a Scan Expiry Date action that evaluates sample grocery items and announces whether each product is expired or within date via `VoiceReaderService`.
+Added manual date input supporting `YYYY-MM-DD` and `DD/MM/YYYY` formats, plus Repeat Status and Stop controls.
+Updated `Source-Code/lib/screens/home_screen.dart` and `Source-Code/lib/app.dart` to add and wire the Expiry Date Scanner button.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__15-02-45.log` captures this session in VS Code on `sample-08`.
+It records the prompt asking for an expiry date scanner that announces whether a product is expired or still within its stated date.
+It ends with the user invoking the commit builder command with the commit message `expiry date scanner`.
+The committed changes in `24fa33d` match the requested feature and navigation updates.
+
+---
+
 ## [87de5c8] - 2026-12-31 13:17:59 IST
 
 - **Progression**: `6822879` --> `7f9c52f` --> `87de5c8`
