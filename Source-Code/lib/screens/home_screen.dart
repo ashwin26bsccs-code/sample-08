@@ -1,0 +1,122 @@
+import 'package:material_ui/material_ui.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key, this.onScanProduct});
+
+  final VoidCallback? onScanProduct;
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  bool _isListening = false;
+
+  void _handleScanProduct() {
+    if (widget.onScanProduct != null) {
+      widget.onScanProduct!();
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Opening product scanner...')),
+    );
+  }
+
+  void _toggleVoiceAssistance() {
+    setState(() => _isListening = !_isListening);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          _isListening
+              ? 'Voice assistance listening...'
+              : 'Voice assistance stopped.',
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'ShopSight',
+              style: theme.textTheme.headlineLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Scan products and shop with voice guidance',
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: colors.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 32),
+            Expanded(
+              child: FilledButton(
+                onPressed: _handleScanProduct,
+                style: FilledButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.qr_code_scanner, size: 72),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Scan Product',
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                        color: colors.onPrimary,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Tap to point camera at a product or barcode',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colors.onPrimary.withValues(alpha: 0.85),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            FilledButton.tonalIcon(
+              onPressed: _toggleVoiceAssistance,
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(76),
+                backgroundColor: _isListening ? colors.tertiaryContainer : null,
+                foregroundColor:
+                    _isListening ? colors.onTertiaryContainer : null,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(24),
+                ),
+              ),
+              icon: Icon(
+                _isListening ? Icons.mic : Icons.mic_none,
+                size: 32,
+              ),
+              label: Text(
+                _isListening ? 'Listening... Tap to stop' : 'Voice Assistance',
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
