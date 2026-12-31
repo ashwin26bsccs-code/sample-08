@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [791c9a2] - 2026-12-31 15:31:15 IST
+
+- **Progression**: `fd39e62` --> `17ed77a` --> `791c9a2`
+- **Old Commit Hash**: `fd39e62`
+- **New Commit Hash**: `791c9a2`
+- **Timestamp (IST)**: `2026-12-31 15:31:15 IST`
+- **Commit Message**: `voice navigation`
+
+### Progression Summary
+Added `VoiceNavigationScreen` in `Source-Code/lib/screens/voice_navigation_screen.dart` to navigate ShopSight using simple voice commands.
+Included a large Speak Command button, command input fallback, and spoken feedback powered by `VoiceReaderService`.
+Mapped voice commands to all screens: barcode scanner, label OCR, price reader, expiry scanner, ingredients reader, allergen detection, product comparison, voice reader, and home.
+Updated `Source-Code/lib/app.dart` to add a global `Voice Nav` floating action button on the main `Scaffold`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__15-02-45.log` captures this session in VS Code on `sample-08`.
+It records the prompt asking to allow blind users to navigate the entire application using simple voice commands.
+It ends with the user invoking the commit builder command with the commit message `voice navigation`.
+The committed changes in `791c9a2` match the requested voice navigation screen and global button wiring.
+
+---
+
 ## [fd39e62] - 2026-12-31 15:27:40 IST
 
 - **Progression**: `5160d62` --> `128a39e` --> `fd39e62`
