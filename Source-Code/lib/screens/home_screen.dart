@@ -5,10 +5,12 @@ class HomeScreen extends StatefulWidget {
     super.key,
     this.onScanProduct,
     this.onScanLabelText,
+    this.onVoiceReading,
   });
 
   final VoidCallback? onScanProduct;
   final VoidCallback? onScanLabelText;
+  final VoidCallback? onVoiceReading;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -27,6 +29,10 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _toggleVoiceAssistance() {
+    if (widget.onVoiceReading != null) {
+      widget.onVoiceReading!();
+      return;
+    }
     setState(() => _isListening = !_isListening);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
