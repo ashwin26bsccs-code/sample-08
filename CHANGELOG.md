@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4130dd9] - 2026-12-31 15:44:33 IST
+
+- **Progression**: `e89e36d` --> `353deb2` --> `4130dd9`
+- **Old Commit Hash**: `e89e36d`
+- **New Commit Hash**: `4130dd9`
+- **Timestamp (IST)**: `2026-12-31 15:44:33 IST`
+- **Commit Message**: `price comparison`
+
+### Progression Summary
+Updated `ProductComparisonScreen` in `Source-Code/lib/screens/product_comparison_screen.dart` with a price-to-quality value score (`(qualityScore / price) * 100`).
+Added a Value Score (Quality per ₹) comparison row that highlights the better-value product.
+Updated the recommendation text to explain which product offers better value based on quality and price difference.
+Renamed the voice action button to Announce Best Value for clearer spoken guidance via `VoiceReaderService`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__15-02-45.log` captures this session in VS Code on `sample-08`.
+It records the prompt asking to compare prices of similar products and announce which offers better value based on quality.
+It ends with the user invoking the commit builder command with the commit message `price comparison`.
+The committed changes in `4130dd9` match the requested value score comparison and voice announcement update.
+
+---
+
 ## [e89e36d] - 2026-12-31 15:39:22 IST
 
 - **Progression**: `7afb82b` --> `671d0bc` --> `e89e36d`
