@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [87de5c8] - 2026-12-31 13:17:59 IST
+
+- **Progression**: `6822879` --> `7f9c52f` --> `87de5c8`
+- **Old Commit Hash**: `6822879`
+- **New Commit Hash**: `87de5c8`
+- **Timestamp (IST)**: `2026-12-31 13:17:59 IST`
+- **Commit Message**: `price reader`
+
+### Progression Summary
+Added `PriceReaderScreen` in `Source-Code/lib/screens/price_reader_screen.dart` with a camera-style price tag viewfinder frame.
+Included a Detect & Announce Price action that detects sample grocery prices and announces them via `VoiceReaderService`.
+Added manual price tag input with regex extraction for `₹`, `Rs.`, and `$` amounts, plus Repeat Price and Stop controls.
+Updated `Source-Code/lib/screens/home_screen.dart` and `Source-Code/lib/app.dart` to place Label OCR and Price Reader side by side.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-47-38.log` still ends at the earlier `homescreen` commit request.
+No new keylogger lines were written for the price reader prompt or this commit in that log file.
+The committed changes in `87de5c8` implement the requested price reader screen with voice announcement and home screen wiring.
+
+---
+
 ## [6822879] - 2026-12-31 13:14:21 IST
 
 - **Progression**: `7ed8e08` --> `86c5a8f` --> `6822879`
