@@ -7,12 +7,14 @@ class HomeScreen extends StatefulWidget {
     this.onScanLabelText,
     this.onVoiceReading,
     this.onPriceReader,
+    this.onExpiryScanner,
   });
 
   final VoidCallback? onScanProduct;
   final VoidCallback? onScanLabelText;
   final VoidCallback? onVoiceReading;
   final VoidCallback? onPriceReader;
+  final VoidCallback? onExpiryScanner;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -155,6 +157,26 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: () {
+                if (widget.onExpiryScanner != null) {
+                  widget.onExpiryScanner!();
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Opening expiry scanner...')),
+                  );
+                }
+              },
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              icon: const Icon(Icons.event_available),
+              label: const Text('Expiry Date Scanner'),
             ),
             const SizedBox(height: 16),
             FilledButton.tonalIcon(

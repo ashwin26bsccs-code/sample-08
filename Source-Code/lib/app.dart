@@ -4,6 +4,7 @@ import 'screens/barcode_scanner_screen.dart';
 import 'screens/calculator_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/expiry_scanner_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/price_reader_screen.dart';
 import 'screens/text_scanner_screen.dart';
@@ -51,6 +52,13 @@ class _RainWaterAppState extends State<RainWaterApp> {
             Navigator.of(context).push(
               MaterialPageRoute(
                 builder: (_) => const PriceReaderScreen(),
+              ),
+            );
+          },
+          onExpiryScanner: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const ExpiryScannerScreen(),
               ),
             );
           },
