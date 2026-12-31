@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/barcode_scanner_screen.dart';
 import 'screens/calculator_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
@@ -20,7 +21,17 @@ class _RainWaterAppState extends State<RainWaterApp> {
   @override
   Widget build(BuildContext context) {
     final destinations = <Widget>[
-      const HomeScreen(),
+      Builder(
+        builder: (context) => HomeScreen(
+          onScanProduct: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const BarcodeScannerScreen(),
+              ),
+            );
+          },
+        ),
+      ),
       const CalculatorScreen(),
       const HistoryScreen(),
       const GuideScreen(),
